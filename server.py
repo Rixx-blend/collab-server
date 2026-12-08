@@ -63,7 +63,8 @@ async def ws_handler(request):
                 await broadcast(room, {"type": "cursor", "user": info["name"],
                                        "color": info["color"], "pos": m["pos"]}, exclude=ws)
             elif t == "add":
-                room["objects"][m["id"]] = {"name": m["name"], "matrix": m["matrix"], "glb": m.get("glb")}
+                room["objects"][m["id"]] = {"name": m["name"], "matrix": m["matrix"], "glb": m.get("glb"),
+                                                 "kind": m.get("kind", "EMPTY"), "data": m.get("data", {})}
                 room["dirty"] = True
                 await broadcast(room, m, exclude=ws)
             elif t == "transform":
