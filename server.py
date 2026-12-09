@@ -51,7 +51,7 @@ def presence(room):
 
 
 async def ws_handler(request):
-    ws = web.WebSocketResponse(max_msg_size=40 * 1024 * 1024, heartbeat=20)
+    ws = web.WebSocketResponse(max_msg_size=256 * 1024 * 1024, heartbeat=20)
     await ws.prepare(request)
     room_name = None
     try:
