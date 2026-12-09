@@ -76,7 +76,8 @@ async def ws_handler(request):
                                        "color": info["color"], "pos": m["pos"]}, exclude=ws)
             elif t == "view":
                 await broadcast(room, {"type": "view", "user": info["name"], "color": info["color"],
-                                       "pos": m["pos"], "dir": m["dir"]}, exclude=ws)
+                                       "pos": m["pos"], "dir": m["dir"],
+                                       "mode": m.get("mode", "OBJECT"), "obj": m.get("obj", "")}, exclude=ws)
             elif t == "add":
                 room["objects"][m["id"]] = {
                     "name": m["name"], "matrix": m["matrix"], "glb": m.get("glb"),
